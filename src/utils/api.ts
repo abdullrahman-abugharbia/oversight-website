@@ -43,7 +43,7 @@ const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
  * the bundle anyway and can only deliver TO that inbox. Kept in code rather
  * than an env var so the deploy needs no GitHub secret.
  */
-const ACCESS_KEY = '586df4b5-3b2b-49bd-af38-fdc3233d1307';
+const ACCESS_KEY = '73fc47c8-d39b-4e68-90a2-8d28294ad7a5';
 
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const reference = (prefix: string) => `${prefix}-${Date.now().toString().slice(-6)}`;
