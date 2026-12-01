@@ -21,6 +21,7 @@ export const en: Content = {
       { label: 'About Us', to: '/about' },
       { label: 'Our Work', to: '/work' },
       { label: 'Services', to: '/services' },
+      { label: 'Blog', to: '/blog/' },
       { label: 'Contact Us', to: '/contact' },
     ],
     contact: {
@@ -44,7 +45,7 @@ export const en: Content = {
         { label: 'Home', to: '/' },
         { label: 'About the Company', to: '/about' },
         { label: 'Our Services', to: '/services' },
-        { label: 'Blog', to: '/work' },
+        { label: 'Blog', to: '/blog/' },
         { label: 'FAQ', to: '/services#faq' },
       ],
       copyright: 'All rights reserved to Oversight',
@@ -806,6 +807,30 @@ export const en: Content = {
         city: 'Riyadh',
       },
     ],
+  },
+  /* ------------------------------------------------------------------ blog */
+  blog: {
+    blogHero: {
+      title: 'Blog',
+      body: 'Engineering articles and advice from the Oversight team on building inspection and safety.',
+    },
+    blogMeta: {
+      title: 'Blog | Oversight Engineering Inspection',
+      description:
+        'Articles and engineering advice from Oversight on building inspection, leak detection, thermal insulation and Saudi Building Code compliance.',
+      titleSuffix: ' | Oversight',
+    },
+    blogUi: {
+      readMore: 'Read article',
+      back: 'All articles',
+      empty: 'No articles published yet.',
+      draft: 'Draft',
+      onlyArabic: 'This article is available in Arabic only.',
+      notFoundTitle: 'Article not found',
+      notFoundBody: 'This article may have been removed or its link changed.',
+      ctaTitle: 'Does your building need an engineering inspection?',
+      ctaBody: 'Book a full inspection with the latest non-destructive testing equipment and get a documented engineering report.',
+    },
   },
 
   /* --------------------------------------------------------------- privacy */

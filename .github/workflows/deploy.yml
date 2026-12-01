@@ -14,6 +14,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Sent by the blog API (api/Oversight.Blogs.Api) whenever a published post
+  # is created, changed or deleted in the dashboard.
+  repository_dispatch:
+    types: [blog-updated]
 
 permissions:
   contents: read
@@ -40,6 +44,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Repository variable, e.g. https://api.oversight-sa.com. When set, the
+          # build pulls the published blog posts from the API (scripts/fetch-posts.mjs).
+          BLOG_API_URL: ${{ vars.BLOG_API_URL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

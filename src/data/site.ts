@@ -14,6 +14,7 @@ export const navItems: NavItem[] = [
   { label: 'من نحن', to: '/about' },
   { label: 'اعمالنا', to: '/work' },
   { label: 'خدمات', to: '/services' },
+  { label: 'المدونة', to: '/blog/' },
   { label: 'تواصل معنا', to: '/contact' },
 ];
 
@@ -39,7 +40,7 @@ export const footer = {
     { label: 'الرئيسية', to: '/' },
     { label: 'عن الشركة', to: '/about' },
     { label: 'خدماتنا', to: '/services' },
-    { label: 'المدونة', to: '/work' },
+    { label: 'المدونة', to: '/blog/' },
     { label: 'الأسئلة الشائعة', to: '/services#faq' },
   ],
   copyright: 'جميع الحقوق محفوظة لاوفرسايت (Oversight)',

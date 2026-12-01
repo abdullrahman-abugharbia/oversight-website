@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useI18n, LANGS, type Lang } from '@/i18n/LanguageProvider';
+import { hasPosts } from '@/blog/posts';
 import { ChevronDownIcon, MenuIcon, CloseIcon, PhoneIcon } from './Icons';
 import logo from '@/assets/images/logo-oversight-alpha.webp';
 import './Navbar.css';
@@ -18,7 +19,9 @@ export default function Navbar({ overlay = false }: Props) {
   const { pathname } = useLocation();
 
   const { lang, setLang, c } = useI18n();
-  const { navItems, ctaLabels, contact, ui } = c.site;
+  const { ctaLabels, contact, ui } = c.site;
+  /* The Blog link appears once there is at least one published post. */
+  const navItems = c.site.navItems.filter((item) => hasPosts || !item.to.startsWith('/blog'));
   const langKeys = Object.keys(LANGS) as Lang[];
 
   useEffect(() => {
