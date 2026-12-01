@@ -8,3 +8,10 @@ dist-ssr
 .env.*
 !.env.example
 *.log
+
+# Blog API (.NET)
+api/**/bin/
+api/**/obj/
+api/**/uploads/
+api/**/appsettings.Production.json
+api/out/

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useContent } from '@/i18n/LanguageProvider';
 import logo from '@/assets/images/logo-oversight-alpha.webp';
 import { socials } from '@/config/social';
+import { hasPosts } from '@/blog/posts';
 import './Footer.css';
 
 
@@ -38,7 +39,9 @@ export default function Footer() {
         <div className="footer__col">
           <h3 className="footer__title">{footer.quickLinksTitle}</h3>
           <ul className="footer__links">
-            {footer.quickLinks.map((l) => (
+            {footer.quickLinks
+              .filter((l) => hasPosts || !l.to.startsWith('/blog'))
+              .map((l) => (
               <li key={l.label}>
                 <Link to={l.to}>{l.label}</Link>
               </li>

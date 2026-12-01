@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>لوحة التحكم | أوفرسايت</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+    <!--
+      The Oversight dashboard. Static page on GitHub Pages; all data comes from
+      the blog API on the Oversight server (see config.js and ADMIN.md).
+    -->
+  </head>
+  <body>
+    <!-- ============================== sign in ============================== -->
+    <section id="view-login" class="login" hidden>
+      <form class="login__card" id="login-form" novalidate>
+        <img src="/favicon.svg" alt="" class="login__logo" />
+        <h1>لوحة تحكم أوفرسايت</h1>
+        <p class="muted">سجّل الدخول لإدارة مقالات المدونة ومتابعة أداء الموقع.</p>
+        <label>البريد الإلكتروني
+          <input type="email" name="email" autocomplete="username" dir="ltr" required />
+        </label>
+        <label>كلمة المرور
+          <input type="password" name="password" autocomplete="current-password" dir="ltr" required />
+        </label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary btn--block">دخول</button>
+      </form>
+    </section>
+
+    <!-- ================================ app ================================ -->
+    <div id="view-app" class="app" hidden>
+      <header class="bar">
+        <div class="brand"><img src="/favicon.svg" alt="" /> أوفرسايت <small>لوحة التحكم</small></div>
+        <nav class="tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+          <button class="tab" role="tab" data-tab="posts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            المقالات
+          </button>
+          <button class="tab" role="tab" data-tab="stats">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+            أداء الموقع
+          </button>
+          <button class="tab" role="tab" data-tab="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+            الإعدادات
+          </button>
+        </nav>
+        <div class="bar__end">
+          <a class="bar__link" href="/blog/" target="_blank" rel="noopener">عرض المدونة ↗</a>
+          <span class="bar__user" id="user-name"></span>
+          <button class="bar__link" id="logout" type="button">خروج</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- ---------- posts: list ---------- -->
+        <section class="panel" id="panel-posts" hidden>
+          <div class="page" id="posts-list-view">
+            <div class="page__head">
+              <div>
+                <h1>المقالات</h1>
+                <p class="muted">المقالات المنشورة تظهر في oversight-sa.com/blog بعد دقيقتين تقريباً من الحفظ.</p>
+              </div>
+              <button class="btn btn--primary" id="new-post" type="button">+ مقال جديد</button>
+            </div>
+            <div id="posts-list" class="list" aria-live="polite"></div>
+          </div>
+
+          <!-- ---------- posts: editor ---------- -->
+          <form class="page editor" id="editor" hidden novalidate>
+            <div class="page__head">
+              <div>
+                <button type="button" class="link-btn" id="editor-back">→ كل المقالات</button>
+                <h1 id="editor-title">مقال جديد</h1>
+              </div>
+              <div class="editor__actions">
+                <button type="button" class="btn btn--danger-ghost" id="editor-delete" hidden>حذف</button>
+                <button type="submit" class="btn" data-draft="true">حفظ كمسودة</button>
+                <button type="submit" class="btn btn--primary" data-draft="false">نشر</button>
+              </div>
+            </div>
+            <p class="form-error" id="editor-error" role="alert" hidden></p>
+
+            <div class="editor__grid">
+              <div class="editor__main">
+                <fieldset class="card">
+                  <legend>المقال بالعربية</legend>
+                  <label>العنوان <span class="req">*</span>
+                    <input name="titleAr" maxlength="200" required />
+                    <span class="hint"><span data-count="titleAr">0</span>/60 — يظهر في نتائج بحث جوجل.</span>
+                  </label>
+                  <label>الوصف المختصر
+                    <textarea name="descriptionAr" rows="2" maxlength="400"></textarea>
+                    <span class="hint"><span data-count="descriptionAr">0</span>/150 — يظهر تحت العنوان في جوجل وفي قائمة المقالات.</span>
+                  </label>
+                  <div class="md" data-field="bodyAr" dir="rtl">
+                    <span class="md__label">نص المقال <span class="req">*</span></span>
+                  </div>
+                </fieldset>
+
+                <details class="card card--details">
+                  <summary>النسخة الإنجليزية (اختياري)</summary>
+                  <p class="hint">إذا تُركت فارغة، يرى زوار الموقع بالإنجليزية المقال العربي.</p>
+                  <label>Title
+                    <input name="titleEn" maxlength="200" dir="ltr" />
+                  </label>
+                  <label>Short description
+                    <textarea name="descriptionEn" rows="2" maxlength="400" dir="ltr"></textarea>
+                  </label>
+                  <div class="md" data-field="bodyEn" dir="ltr">
+                    <span class="md__label">Article text</span>
+                  </div>
+                </details>
+              </div>
+
+              <aside class="editor__side">
+                <div class="card">
+                  <label>رابط المقال <span class="req">*</span>
+                    <div class="slug"><span dir="ltr">/blog/</span><input name="slug" dir="ltr" maxlength="120" required pattern="[a-z0-9]+(-[a-z0-9]+)*" /></div>
+                    <span class="hint">أحرف إنجليزية صغيرة وأرقام وشرطات، مثل water-leak-detection. تجنّب تغييره بعد النشر.</span>
+                  </label>
+                  <label>تاريخ النشر
+                    <input type="datetime-local" name="publishedAt" />
+                  </label>
+                  <p class="status-line" id="editor-status"></p>
+                </div>
+
+                <div class="card">
+                  <span class="field-label">صورة الغلاف</span>
+                  <div class="cover" id="cover-box">
+                    <img id="cover-img" alt="" hidden />
+                    <span class="muted" id="cover-empty">لا توجد صورة</span>
+                  </div>
+                  <div class="row">
+                    <label class="btn btn--small">رفع صورة<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" id="cover-file" hidden /></label>
+                    <button type="button" class="btn btn--small btn--ghost" id="cover-remove" hidden>إزالة</button>
+                  </div>
+                  <input type="hidden" name="coverUrl" />
+                  <label>وصف الصورة
+                    <input name="coverAlt" maxlength="300" />
+                    <span class="hint">جملة قصيرة تصف الصورة — تساعد جوجل.</span>
+                  </label>
+                </div>
+              </aside>
+            </div>
+          </form>
+        </section>
+
+        <!-- ---------- stats ---------- -->
+        <section class="panel" id="panel-stats" hidden>
+          <div class="page">
+            <div class="page__head">
+              <div>
+                <h1>أداء الموقع</h1>
+                <p class="muted">بيانات الزوار ونتائج البحث من أدوات جوجل.</p>
+              </div>
+            </div>
+
+            <div class="card google-card">
+              <div class="google-card__icon" aria-hidden="true">G</div>
+              <div>
+                <h2>سجّل الدخول بحساب جوجل الخاص بك</h2>
+                <p>
+                  عند فتح أي أداة تظهر صفحة تسجيل الدخول من جوجل: اختر حسابك أو سجّل الدخول، ثم تفتح الأداة مباشرة على بيانات الموقع.
+                  كلمة مرور جوجل تُكتب في صفحة جوجل فقط، ولا تمر بهذه اللوحة.
+                </p>
+                <p class="google-card__account" id="google-account-line"></p>
+              </div>
+            </div>
+
+            <div class="tools" id="google-tools"></div>
+
+            <div class="card report">
+              <div class="report__head">
+                <h2>تقرير الأداء</h2>
+                <a class="btn btn--small" id="report-open" target="_blank" rel="noopener" hidden>فتح التقرير في نافذة جديدة ↗</a>
+              </div>
+              <p class="hint" id="report-hint" hidden>إذا طلب التقرير تسجيل الدخول، اضغط Sign in داخل التقرير وسجّل بحساب جوجل الذي شُورك معه التقرير.</p>
+              <div class="report__body" id="stats-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- settings ---------- -->
+        <section class="panel" id="panel-settings" hidden>
+          <div class="page page--narrow">
+            <h1>الإعدادات</h1>
+
+            <form class="card" id="settings-form" novalidate>
+              <h2>حساب جوجل وأدوات الموقع</h2>
+              <p class="muted settings-intro">
+                هذه المعلومات تجعل أزرار تبويب "أداء الموقع" تفتح بيانات الموقع مباشرة بعد تسجيل الدخول إلى جوجل.
+                لا تُحفظ هنا أي كلمة مرور لجوجل.
+              </p>
+
+              <label>بريد حساب جوجل المالك للموقع
+                <input name="googleAccountEmail" type="email" dir="ltr" placeholder="name@gmail.com" />
+                <span class="hint">يُكتب تلقائياً في صفحة تسجيل الدخول من جوجل.</span>
+              </label>
+
+              <label>رقم خاصية Google Analytics (Property ID)
+                <input name="gaPropertyId" dir="ltr" inputmode="numeric" placeholder="أرقام فقط" />
+                <span class="hint">Google Analytics ← Admin ← Property details ← PROPERTY ID (أرقام فقط، وليس G-L4L7L8HPFY).</span>
+              </label>
+
+              <label>نوع خاصية Search Console
+                <select name="searchConsoleProperty" dir="ltr">
+                  <option value="">غير محدد — يفتح قائمة الخصائص</option>
+                  <option value="sc-domain:oversight-sa.com">Domain — oversight-sa.com</option>
+                  <option value="https://oversight-sa.com/">URL prefix — https://oversight-sa.com/</option>
+                </select>
+                <span class="hint">يظهر النوع في قائمة الخصائص أعلى يمين Search Console.</span>
+              </label>
+
+              <div class="two">
+                <label>رقم حساب Tag Manager
+                  <input name="gtmAccountId" dir="ltr" inputmode="numeric" placeholder="أرقام فقط" />
+                </label>
+                <label>رقم حاوية Tag Manager
+                  <input name="gtmContainerId" dir="ltr" inputmode="numeric" placeholder="أرقام فقط" />
+                </label>
+              </div>
+              <span class="hint hint--block">افتح الحاوية GTM-KJX2T2TK، وانسخ الرقمين من رابط المتصفح: .../accounts/<b>رقم الحساب</b>/containers/<b>رقم الحاوية</b>/...</span>
+
+              <label>رابط تقرير Looker Studio
+                <input name="lookerStudioUrl" dir="ltr" placeholder="https://lookerstudio.google.com/reporting/..." />
+                <span class="hint">طريقة إنشاء التقرير تظهر في تبويب "أداء الموقع" إلى أن يُضاف الرابط.</span>
+              </label>
+
+              <p class="form-error" id="settings-error" role="alert" hidden></p>
+              <button class="btn btn--primary" type="submit">حفظ</button>
+            </form>
+
+            <form class="card" id="password-form" novalidate>
+              <h2>تغيير كلمة المرور</h2>
+              <label>كلمة المرور الحالية
+                <input type="password" name="currentPassword" autocomplete="current-password" dir="ltr" required />
+              </label>
+              <label>كلمة المرور الجديدة
+                <input type="password" name="newPassword" autocomplete="new-password" dir="ltr" minlength="10" required />
+                <span class="hint">10 أحرف على الأقل.</span>
+              </label>
+              <p class="form-error" id="password-error" role="alert" hidden></p>
+              <button class="btn btn--primary" type="submit">تغيير كلمة المرور</button>
+            </form>
+
+            <div class="card">
+              <h2>تحديث الموقع</h2>
+              <p class="muted">يتم تحديث الموقع تلقائياً بعد كل حفظ. استخدم هذا الزر فقط إذا لم يظهر تعديل بعد عدة دقائق.</p>
+              <button class="btn" type="button" id="rebuild">إعادة بناء الموقع الآن</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <template id="setup-template">
+      <div class="setup">
+        <h1>لم يتم ربط تقرير الأداء بعد</h1>
+        <p>
+          هذا التبويب يعرض تقرير Looker Studio يجمع بيانات Google Analytics و Search Console في صفحة واحدة:
+          عدد الزوار، أكثر الصفحات والمقالات قراءة، وكلمات البحث التي أوصلت الناس إلى الموقع من جوجل.
+        </p>
+        <ol>
+          <li>افتح <a href="https://lookerstudio.google.com/" target="_blank" rel="noopener">Looker Studio</a> بحساب جوجل المرتبط بالموقع، وأنشئ تقريراً فارغاً.</li>
+          <li>أضف مصدري بيانات: <b>Google Analytics</b> (خاصية الموقع <code>G-L4L7L8HPFY</code>) و <b>Search Console</b> (الموقع <code>oversight-sa.com</code>).</li>
+          <li>أضف الرسوم: الزوار حسب التاريخ، أكثر الصفحات زيارة (صفحات <code>/blog/</code>)، وأكثر كلمات البحث ونقراتها.</li>
+          <li>من <b>File ← Embed report</b> فعّل <b>Enable embedding</b>، ثم شارك التقرير مع حسابات جوجل التي يجب أن تراه.</li>
+          <li>انسخ رابط التقرير والصقه في تبويب <b>الإعدادات</b> ← رابط تقرير Looker Studio.</li>
+        </ol>
+        <p class="note">لا تجعل التقرير عاماً ("Anyone with the link"). شاركه مع حسابات محددة فقط.</p>
+      </div>
+    </template>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.1.3/lib/marked.umd.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -6,6 +6,10 @@ engineering/building-inspection company site. Bilingual Arabic (RTL) / English (
 > **There is no backend in this project, by design.** No API server, no database, no
 > auth server, no controllers or models. Everything that would normally need a backend
 > is mocked in `src/utils/mockApi.ts` so it can be swapped for real endpoints later.
+>
+> The one exception is the blog: posts are written in the dashboard at `/admin/` and stored by a
+> small .NET API on the Oversight server (`api/`, database `oversight-blogs`). The site still stays
+> static — the build downloads the published posts. See [ADMIN.md](ADMIN.md).
 
 Source of truth: Figma file `zGZoW2Ike9ma1fn3HXiU6U` (page `design`). Colors, type,
 spacing, radii and copy were extracted from the file via the Figma REST API rather

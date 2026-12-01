@@ -1,0 +1,58 @@
+@echo off
+setlocal EnableExtensions
+title OVERSIGHT BLOGS API - {{ACTION_TITLE}} {{DATE}}
+rem ===================================================================
+rem  OVERSIGHT BLOGS API {{DATE}} - {{ACTION_TITLE}}
+rem  HOW TO USE: put this .bat and {{ZIP}}
+rem  in the same folder (the Desktop), then double-click this file
+rem  and click YES when Windows asks for permission.
+rem ===================================================================
+
+rem ---- 1. make sure we run as Administrator (asks once, click YES) ----
+net session >nul 2>&1
+if not errorlevel 1 goto :isadmin
+echo Asking Windows for Administrator rights - click YES ...
+if "%~1"=="" (
+  powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+) else (
+  powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -ArgumentList '%*' -Verb RunAs"
+)
+exit /b
+:isadmin
+
+rem ---- 2. use 64-bit PowerShell ----
+set "PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PS=%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+
+rem ---- 3. find the zip next to this file ----
+set "ZIP=%~dp0{{ZIP}}"
+if exist "%ZIP%" goto :havezip
+echo.
+echo  [X] {{ZIP}} was not found next to this file.
+echo      Put the .zip and this .bat in the SAME folder, then try again.
+echo.
+pause
+exit /b 1
+:havezip
+
+rem ---- 4. unpack to a temp folder ----
+set "WORK=%TEMP%\oversight-blogs-api-{{DATE}}"
+if exist "%WORK%" rmdir /s /q "%WORK%"
+"%PS%" -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath $env:ZIP -DestinationPath $env:WORK -Force"
+if not errorlevel 1 goto :unpacked
+echo  [X] Could not unpack the zip file.
+pause
+exit /b 1
+:unpacked
+
+rem ---- 5. run it (database, backup, copy, IIS site, health check) ----
+"%PS%" -NoProfile -ExecutionPolicy Bypass -File "%WORK%\deploy.ps1" -SourceDir "%WORK%\files" {{EXTRA_ARGS}} %*
+set "RC=%errorlevel%"
+rmdir /s /q "%WORK%" 2>nul
+
+echo.
+if "%RC%"=="0" echo  Finished OK. You can close this window.
+if not "%RC%"=="0" echo  Finished with a problem - take a screenshot of this window.
+echo.
+if not defined OVERSIGHT_NOPAUSE pause
+exit /b %RC%

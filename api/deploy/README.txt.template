@@ -1,0 +1,72 @@
+OVERSIGHT BLOGS API - {{DATE}}
+================================
+
+WHAT IT IS
+  The server side of the website blog: the dashboard at oversight-sa.com/admin
+  signs in here, and posts are stored in a NEW SQL Server database called
+  "oversight-blogs". It runs as its own IIS site next to the Inspectex apps.
+  Not touched: the Inspectex database, the Inspectex IIS sites, their files.
+
+  IIS site   : Oversight-Blogs-API   (app pool OversightBlogsApi, .NET 6)
+  App folder : C:\inetpub\Oversight\BlogsApi
+  Images     : C:\inetpub\Oversight\BlogsApi-data\uploads
+  Database   : oversight-blogs   on   localhost\MSSQLSERVER01
+  Addresses  : http://37.224.22.17:8090   (testing)
+               https://api.oversight-sa.com   (live, after step C below)
+
+HOW TO DEPLOY (on the server, over RDP)
+  1. Copy these files to the server's Desktop:
+        {{ZIP}}
+        DEPLOY-{{NAME}}.bat
+        ROLLBACK-{{NAME}}.bat
+  2. Double-click DEPLOY-{{NAME}}.bat  ->  click YES when Windows asks.
+  3. FIRST TIME ONLY, it asks two questions:
+        - a GitHub token (see B below) - you can press Enter to skip it for now
+        - the email for the dashboard account
+     It then shows the dashboard PASSWORD ONCE. Write it down.
+  4. Wait for "OVERSIGHT BLOGS API - DONE".
+  5. Open http://37.224.22.17:8090/health - it must say "database":"ok".
+
+  Updates later: same steps with the newer zip + bat. Settings, the database,
+  the account and uploaded images are kept. A backup is taken first; if the new
+  version does not start, the old one is put back automatically.
+
+ONE-TIME SETUP
+  A) If you are the first to deploy and step 3 failed on SQL Server:
+     the Windows account you are signed in with must be a SQL Server admin
+     on localhost\MSSQLSERVER01 (same account used for the Inspectex DB fixes).
+
+  B) GitHub token - lets the API refresh the website after each published post.
+     On github.com, signed in to the account that owns oversight-website:
+       Settings -> Developer settings -> Fine-grained tokens -> Generate new token
+       Repository access: Only select repositories -> oversight-website
+       Permissions -> Repository -> Contents: Read and write
+     Copy the token. Add it any time by running in a Command Prompt on the server:
+       DEPLOY-{{NAME}}.bat -SetGitHubToken
+
+  C) HTTPS for api.oversight-sa.com  (the website can only call the API over HTTPS)
+     1. At the domain provider, add a DNS record:  Type A,  Name api,  Value 37.224.22.17
+     2. Wait until  http://api.oversight-sa.com/health  opens from your own PC.
+     3. On the server, download win-acme (the free Let's Encrypt tool for IIS)
+        from https://www.win-acme.com, unzip it, run wacs.exe as Administrator:
+          N (new certificate)  ->  pick the site "Oversight-Blogs-API"
+          ->  pick the host api.oversight-sa.com  ->  accept the defaults.
+        It adds the HTTPS binding and renews the certificate by itself.
+     4. Check  https://api.oversight-sa.com/health
+
+  D) On GitHub (oversight-website -> Settings -> Secrets and variables -> Actions
+     -> Variables), add:   BLOG_API_URL = https://api.oversight-sa.com
+     From then on every website build takes its posts from this API.
+
+FORGOT THE DASHBOARD PASSWORD
+  In a Command Prompt on the server:
+     DEPLOY-{{NAME}}.bat -ResetAdminPassword
+  It asks for the email and shows a new password once.
+
+TO UNDO AN UPDATE
+  Double-click ROLLBACK-{{NAME}}.bat (zip in the same folder).
+  It puts back the version that was running before the last deploy.
+
+LOG
+  Every run saves oversight-blogs-api-log-....txt on the Desktop
+  (passwords are never written to it).
