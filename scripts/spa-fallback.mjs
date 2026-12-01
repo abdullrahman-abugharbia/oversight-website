@@ -21,7 +21,7 @@
 import { copyFileSync, existsSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://oversight-sa.com';
-const ROUTES = ['about', 'services', 'work', 'contact'];
+const ROUTES = ['about', 'services', 'work', 'contact', 'privacy-policy'];
 
 const shell = 'dist/index.html';
 

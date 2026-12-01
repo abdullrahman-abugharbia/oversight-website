@@ -48,6 +48,7 @@ export const en: Content = {
         { label: 'FAQ', to: '/services#faq' },
       ],
       copyright: 'All rights reserved to Oversight',
+      privacyLabel: 'Privacy Policy',
     },
     ctaLabels: {
       freeConsult: 'Free Phone Consultation',
@@ -805,5 +806,117 @@ export const en: Content = {
         city: 'Riyadh',
       },
     ],
+  },
+
+  /* --------------------------------------------------------------- privacy */
+  privacy: {
+    privacyMeta: {
+      title: 'Privacy Policy | Oversight',
+      description:
+        'How Oversight collects, uses and protects your personal data when you browse the site or request an engineering inspection, and your rights under the Saudi Personal Data Protection Law.',
+    },
+    privacyHero: {
+      title: 'Privacy Policy',
+      body: 'We respect your privacy and handle your data with the same care we bring to inspecting buildings.',
+      updatedLabel: 'Last updated:',
+      updated: '1 December 2026',
+    },
+    privacySections: [
+      {
+        title: 'Who we are',
+        body: [
+          'This policy explains how Modern Building Standards Engineering Inspection Company (Oversight), based in Riyadh, Saudi Arabia, handles the personal data it receives through oversight-sa.com and the contact channels linked to it. We are the controller of that data under the Saudi Personal Data Protection Law (PDPL) and its implementing regulations.',
+        ],
+        items: [],
+      },
+      {
+        title: 'Data we collect',
+        body: ['We collect only what we need to serve you:'],
+        items: [
+          'Details you enter in the contact form: full name, phone number, email address, subject, reason for contacting us, your message, and whether you want to receive updates.',
+          'Information you share when you reach us by phone, WhatsApp or email, such as the property address, photos, drawings and the inspection you need.',
+          'Technical data collected automatically while you browse, such as device and browser type, pages visited, visit duration and an approximate location derived from your IP address.',
+          'Your language preference, which is stored on your device only.',
+        ],
+      },
+      {
+        title: 'How we use your data',
+        body: [],
+        items: [
+          'To answer your enquiries, schedule inspections and prepare quotations.',
+          'To deliver engineering inspection services and issue reports on your property.',
+          'To send updates and offers only if you agreed to receive them; you can unsubscribe at any time.',
+          'To understand how the site is used and improve its content and performance.',
+          'To meet our legal obligations and protect our rights where necessary.',
+        ],
+      },
+      {
+        title: 'Cookies and analytics',
+        body: [
+          'The site uses Google Analytics and Google Tag Manager to count visits and understand how pages are browsed. These tools place cookies on your device and send usage data to Google. We also keep your language choice in your browser\'s local storage so the site opens in your language next time.',
+          'You can delete or block cookies in your browser settings, or install Google\'s Analytics opt-out browser add-on; the site remains fully usable.',
+        ],
+        items: [],
+      },
+      {
+        title: 'Sharing with third parties',
+        body: [
+          'We do not sell or rent your personal data. We rely on trusted service providers to run the site, and some of them may process data outside Saudi Arabia:',
+        ],
+        items: [
+          'Web3Forms: receives contact-form messages and delivers them to our inbox.',
+          'Google (Analytics, Tag Manager, Maps and Fonts): to analyse traffic, show our office map on the contact page and load fonts.',
+          'GitHub Pages: hosts the site and may log your IP address for security and operations.',
+          'WhatsApp (Meta): when you choose to message us there.',
+          'Government or judicial authorities, when the law requires us to.',
+        ],
+      },
+      {
+        title: 'How long we keep data',
+        body: [
+          'We keep your data for as long as needed to fulfil the purpose it was collected for, or as long as applicable regulations require, for example records of engineering reports and invoices. After that we securely delete or anonymise it.',
+        ],
+        items: [],
+      },
+      {
+        title: 'How we protect data',
+        body: [
+          'The site is served over an encrypted connection (HTTPS), and access to your data is limited to staff who need it to deliver the service. No method of transmission or electronic storage is 100% secure, so please avoid sending unnecessary sensitive information through the contact form.',
+        ],
+        items: [],
+      },
+      {
+        title: 'Your rights',
+        body: ['Under the Personal Data Protection Law you have the right to:'],
+        items: [
+          'Be informed how and why we collect and process your data.',
+          'Access your data and obtain a copy of it.',
+          'Correct, complete or update your data.',
+          'Request destruction of your data once there is no legal need to keep it.',
+          'Withdraw your consent to marketing messages at any time.',
+        ],
+      },
+      {
+        title: "Children's privacy",
+        body: [
+          'Our services are aimed at property owners, developers and organisations. We do not knowingly collect data from anyone under 18. If you learn that a child has sent us their data, contact us and we will delete it.',
+        ],
+        items: [],
+      },
+      {
+        title: 'Changes to this policy',
+        body: [
+          'We may update this policy when our services or the regulations change. The current version is always published on this page with its last-updated date, so please review it from time to time.',
+        ],
+        items: [],
+      },
+    ],
+    privacyContact: {
+      title: 'Contact us about privacy',
+      body: 'For any question about this policy or to exercise any of your rights, contact us and we will respond within 30 days at most:',
+      emailLabel: 'Email:',
+      phoneLabel: 'Phone:',
+      addressLabel: 'Address:',
+    },
   },
 };

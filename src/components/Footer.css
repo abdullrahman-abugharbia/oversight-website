@@ -105,6 +105,17 @@
   color: rgba(255, 255, 255, 0.45);
 }
 
+.footer__bar-link {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease;
+}
+
+.footer__bar-link:hover {
+  color: var(--c-white);
+}
+
 @media (max-width: 900px) {
   .footer__grid {
     grid-template-columns: 1fr 1fr;

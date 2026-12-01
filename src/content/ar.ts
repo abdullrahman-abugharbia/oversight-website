@@ -15,8 +15,9 @@ import * as work from '@/data/work';
 import * as contact from '@/data/contact';
 import * as faq from '@/data/faq';
 import * as testimonials from '@/data/testimonials';
+import * as privacy from '@/data/privacy';
 
-export const ar = { site, home, about, services, work, contact, faq, testimonials };
+export const ar = { site, home, about, services, work, contact, faq, testimonials, privacy };
 
 /**
  * Widen literal types so another locale can supply its own strings.

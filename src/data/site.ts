@@ -43,6 +43,7 @@ export const footer = {
     { label: 'الأسئلة الشائعة', to: '/services#faq' },
   ],
   copyright: 'جميع الحقوق محفوظة لاوفرسايت (Oversight)',
+  privacyLabel: 'سياسة الخصوصية',
 };
 
 export const ctaLabels = {

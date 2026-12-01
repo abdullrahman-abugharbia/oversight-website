@@ -1,0 +1,151 @@
+@import './About.css';
+
+/* ================= Privacy policy =================
+   No Figma frame: built from the light page hero shared with About/Services
+   and a single readable text column with the site's teal accents.
+   ================================================== */
+
+/* The shared hero is 566px tall; a legal page should get to the text sooner. */
+.privacy-hero {
+  height: auto;
+  padding-block-end: var(--s-48);
+}
+
+.privacy-hero__body {
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  max-width: 760px;
+}
+
+.privacy-hero__updated {
+  margin: 0;
+  padding: var(--s-6) var(--s-16);
+  border-radius: 999px;
+  background: var(--c-teal-wash);
+  border: 1px solid var(--c-teal-400);
+  font-size: var(--fs-sm);
+  color: var(--c-teal-900);
+}
+
+.privacy {
+  padding-block-start: var(--s-24);
+}
+
+.privacy__inner {
+  max-width: calc(820px + 80px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-40);
+}
+
+.privacy__section {
+  padding-block-end: var(--s-40);
+  border-block-end: 1px solid var(--c-border-soft);
+}
+
+.privacy__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-12);
+  margin: 0 0 var(--s-16);
+  font-size: var(--fs-base-lg);
+  font-weight: var(--fw-bold);
+  line-height: 1.4;
+  color: var(--c-ink);
+}
+
+.privacy__num {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-teal-600);
+}
+
+.privacy__text {
+  margin: 0 0 var(--s-12);
+  font-size: var(--fs-body);
+  line-height: 30px;
+  color: var(--c-text);
+}
+
+.privacy__text:last-child {
+  margin-block-end: 0;
+}
+
+.privacy__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-10);
+}
+
+.privacy__list li {
+  position: relative;
+  padding-inline-start: var(--s-24);
+  font-size: var(--fs-body);
+  line-height: 28px;
+  color: var(--c-text);
+}
+
+.privacy__list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 4px;
+  inset-block-start: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--c-teal-600);
+}
+
+.privacy__contact {
+  padding: var(--s-32);
+  border-radius: var(--r-16);
+  background: var(--c-surface-warm);
+  border: 1px solid var(--c-border-warm-2);
+}
+
+.privacy__contact-title {
+  margin: 0 0 var(--s-12);
+  font-size: var(--fs-base-lg);
+  font-weight: var(--fw-bold);
+  color: var(--c-ink);
+}
+
+.privacy__contact-list {
+  margin: var(--s-16) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  font-size: var(--fs-body);
+  line-height: 28px;
+  color: var(--c-text);
+}
+
+.privacy__contact-list span {
+  font-weight: var(--fw-semibold);
+  color: var(--c-ink);
+}
+
+.privacy__contact-list a {
+  color: var(--c-teal-900);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .privacy-hero__body {
+    font-size: var(--fs-lead);
+  }
+  .privacy__title {
+    font-size: 20px;
+  }
+  .privacy__contact {
+    padding: var(--s-24);
+  }
+}

@@ -65,6 +65,9 @@ export default function Footer() {
       <div className="footer__bar">
         <div className="container footer__bar-inner">
           <span>{footer.copyright}</span>
+          <Link to="/privacy-policy" className="footer__bar-link">
+            {footer.privacyLabel}
+          </Link>
         </div>
       </div>
     </footer>
