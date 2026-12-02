@@ -850,7 +850,7 @@ export const en: Content = {
       {
         title: 'Who we are',
         body: [
-          'This policy explains how Modern Building Standards Engineering Inspection Company (Oversight), based in Riyadh, Saudi Arabia, handles the personal data it receives through oversight-sa.com and the contact channels linked to it. We are the controller of that data under the Saudi Personal Data Protection Law (PDPL) and its implementing regulations.',
+          'This policy explains how Oversight, based in Riyadh, Saudi Arabia, handles the personal data it receives through oversight-sa.com and the contact channels linked to it. We are the controller of that data under the Saudi Personal Data Protection Law (PDPL) and its implementing regulations.',
         ],
         items: [],
       },
