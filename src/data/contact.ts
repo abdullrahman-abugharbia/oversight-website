@@ -60,5 +60,5 @@ export const form = {
 
 export const mapBlock = {
   title: 'خريطة المقر الرئيسي والتغطية الميدانية',
-  sub: 'موقع شركة معايير البناء الحديثة للفحص الهندسي (Oversight) — الرياض',
+  sub: 'موقع شركة أوفرسايت (Oversight) — الرياض',
 };

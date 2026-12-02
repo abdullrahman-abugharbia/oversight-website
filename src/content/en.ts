@@ -34,7 +34,7 @@ export const en: Content = {
       hoursShort: 'Available Saturday to Thursday, 9 AM to 8 PM',
       address: 'Riyadh, Al Rawdah District, Khurais Branch Road, Al Hassan Ibn Ali Street, 13211.',
       hqLabel: 'Head office: Riyadh, Kingdom of Saudi Arabia',
-      mapCaption: 'Modern Building Standards Engineering Inspection (Oversight) — Riyadh',
+      mapCaption: 'Oversight — Riyadh',
     },
     footer: {
       blurb:
@@ -737,7 +737,7 @@ export const en: Content = {
     },
     mapBlock: {
       title: 'Head office map and field coverage',
-      sub: 'Location of Modern Building Standards Engineering Inspection (Oversight) — Riyadh',
+      sub: 'Location of Oversight — Riyadh',
     },
   },
 
